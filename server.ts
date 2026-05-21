@@ -19,7 +19,10 @@ const DIST_DIR = import.meta.filename.endsWith(".ts")
   ? path.join(import.meta.dirname, "dist")
   : import.meta.dirname;
 
-const MONSTERS_DIR = path.join(import.meta.dirname, "..", "MONSTERS");
+// Données embarquées dans MyMonsters/data — chemin valable en dev (tsx) ET en prod (dist/)
+const MONSTERS_DIR = import.meta.filename.endsWith(".ts")
+  ? path.join(import.meta.dirname, "data")
+  : path.join(import.meta.dirname, "..", "data");
 
 interface MonsterStats {
   type: string;
