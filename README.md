@@ -3,6 +3,28 @@
 
 A small MCP App that lets users browse monsters, view detailed stats, and render a collectible monster card UI.
 
+## 🌍 Live deployment
+
+This server is deployed publicly on [Render](https://render.com) as a Web Service.
+
+- **MCP endpoint:** `https://mymonsters.onrender.com/mcp`
+
+Connect to it from any MCP host - for example with Claude Code:
+
+```bash
+claude mcp add --transport http my-monsters https://mymonsters.onrender.com/mcp
+```
+
+> Hosted on Render's free tier: the service sleeps after ~15 min of inactivity, so the first request may take ~30–60 s to wake it up.
+
+### Redeploying
+
+Render auto-deploys on every push to `main`:
+
+```bash
+git add . && git commit -m "your message" && git push
+```
+
 ## Provided tools
 
 - `get-monsters` (App Tool + UI)
